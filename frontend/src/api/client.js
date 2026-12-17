@@ -1,4 +1,10 @@
-const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
+function resolveApiBase() {
+  const raw = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+  if (!raw) return '/api';
+  return raw.endsWith('/api') ? raw : `${raw}/api`;
+}
+
+const API_BASE = resolveApiBase();
 
 export class ApiError extends Error {
   constructor(message, status, details = null) {
@@ -32,6 +38,12 @@ async function request(path, options = {}) {
   }
 
   if (!response.ok) {
+    if (response.status === 405 && import.meta.env.PROD && !import.meta.env.VITE_API_URL) {
+      throw new ApiError(
+        'API request hit the static frontend (405 Method Not Allowed). Set VITE_API_URL to your deployed backend URL in Vercel Environment Variables and redeploy.',
+        405
+      );
+    }
     const message = payload?.message || `Request failed with status ${response.status}`;
     throw new ApiError(message, response.status, payload?.details || null);
   }

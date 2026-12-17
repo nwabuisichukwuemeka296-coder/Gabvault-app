@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const { checkDatabaseConnection } = require('./config/db');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
+const { AppError } = require('./utils/errors');
 
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
@@ -38,7 +39,7 @@ app.use(
       if (isOriginAllowed(origin)) {
         return callback(null, true);
       }
-      return callback(new Error(`Origin ${origin} is not allowed by CORS`));
+      return callback(new AppError(`Origin ${origin} is not allowed by CORS.`, 403));
     },
     credentials: true,
   })
