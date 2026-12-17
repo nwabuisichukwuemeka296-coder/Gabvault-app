@@ -120,7 +120,7 @@ export function DashboardPage() {
             ))}
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginLeft: 'auto' }}>
+          <div className="date-filter-group">
             <label htmlFor="dash-start" className="form-label">From</label>
             <input
               id="dash-start"

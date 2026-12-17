@@ -269,7 +269,7 @@ export function SalesPage() {
             )}
           </div>
 
-          <div className="card" style={{ position: 'sticky', top: 20 }}>
+          <div className="card pos-cart-card">
             <div className="card-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <CartIcon size={18} />
@@ -294,16 +294,7 @@ export function SalesPage() {
                 {cart.map((item) => (
                   <div
                     key={item.productId}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 10,
-                      padding: '10px 12px',
-                      background: 'var(--bg-subtle)',
-                      borderRadius: 'var(--radius-md)',
-                      border: '1px solid var(--border-color)',
-                    }}
+                    className="pos-cart-row"
                   >
                     <div style={{ minWidth: 0, flex: 1 }}>
                       <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>{item.name}</div>
@@ -381,16 +372,7 @@ export function SalesPage() {
                 />
               </div>
 
-              <div
-                style={{
-                  borderTop: '1px solid var(--border-color)',
-                  paddingTop: 14,
-                  marginTop: 4,
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                }}
-              >
+              <div className="pos-checkout-footer">
                 <div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                     Total ({cartTotals.units} item{cartTotals.units === 1 ? '' : 's'})
